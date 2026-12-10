@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Fit Muscle</title>
+  <meta name="description" content="Strength training with workout charts matched to your goal and level.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="landing">
+  <a class="skip" href="#plans">Skip to membership plans</a>
+
+  <header class="top">
+    <a class="wordmark" href="/" data-gym-name>The Fit Muscle</a>
+    <nav aria-label="Main">
+      <a href="#plans">Plans</a>
+      <a href="#visit">Visit</a>
+      <a class="btn small" href="/login">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Show up. Your chart is already waiting.</h1>
+      <p class="lede" data-lede>Members get a workout chart matched to their goal and level, written by the trainer who coaches them. Check your plan, find your next session, and get on the floor.</p>
+      <div class="hero-actions">
+        <a class="btn tape" href="/login">Member sign in</a>
+        <a class="btn text" href="#plans">See membership plans</a>
+      </div>
+    </section>
+
+    <div class="tape" role="presentation"></div>
+
+    <section class="plans" id="plans" aria-labelledby="plans-h">
+      <div class="plans-head">
+        <h2 id="plans-h">Membership plans</h2>
+        <p class="muted">Each plate is a plan. The longer you commit, the heavier the plate and the lower the monthly cost.</p>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar" role="group" aria-label="Choose a plan" id="plates">
+          <p class="muted" id="plates-loading">Loading plans</p>
+        </div>
+      </div>
+
+      <div class="plan-detail" id="plan-detail" aria-live="polite"></div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-h">
+      <div>
+        <h2 id="visit-h">Visit the floor</h2>
+        <p class="muted" data-area></p>
+        <dl class="hours" id="hours"></dl>
+      </div>
+      <div class="member-note">
+        <h3>What members get online</h3>
+        <ul>
+          <li><strong>Your plan at a glance.</strong> See the day it ends and how long is left.</li>
+          <li><strong>Charts picked for you.</strong> Matched to your goal and training level, plus any your trainer made just for you.</li>
+          <li><strong>Always current.</strong> When your trainer posts a new chart, it appears here.</li>
+        </ul>
+        <p class="small muted">Accounts are created at the front desk when you join. Forgot your password? Ask the desk to reset it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-gym-short>The Fit Muscle</span>
+    <span class="muted small" data-contact></span>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

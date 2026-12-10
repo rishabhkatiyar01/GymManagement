@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <div class="signin">
+    <aside class="signin-aside on-dark">
+      <a class="wordmark" href="/" data-gym-name>The Fit Muscle</a>
+      <div>
+        <h1>Welcome back to the floor.</h1>
+        <p>Sign in to check your plan and open the charts your trainer has put together for you.</p>
+      </div>
+      <div class="tape" role="presentation"></div>
+    </aside>
+
+    <main class="signin-main">
+      <form class="signin-form" id="form" novalidate>
+        <h2>Sign in</h2>
+        <div class="form-error" id="error" role="alert"></div>
+
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input name="email" type="email" autocomplete="username" inputmode="email" required autofocus>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <span class="pw-row">
+            <input name="password" id="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="toggle" aria-controls="password">Show</button>
+          </span>
+        </label>
+
+        <button class="btn primary" type="submit" id="submit">Sign in</button>
+        <p class="help">Accounts are created at the front desk. If you cannot sign in, ask the desk to reset your password.</p>
+      </form>
+    </main>
+  </div>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

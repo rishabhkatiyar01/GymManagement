@@ -1,0 +1,138 @@
+/* Shared tokens and primitives. Colours come from the gym floor:
+   poured concrete, rubber matting, floor tape, bar steel, plate paint. */
+:root {
+  --concrete: #dcdfd8;
+  --concrete-deep: #c9ccc4;
+  --chalk: #f6f6f2;
+  --iron: #1a1d1f;
+  --rubber: #21403a;
+  --rubber-soft: #dfe8e3;
+  --tape: #ebc81d;
+  --tape-soft: #f7ecb8;
+  --plate-red: #b23a2a;
+  --plate-red-soft: #f2d9d4;
+  --plate-blue: #2f5d8a;
+  --plate-blue-soft: #d8e3ee;
+  --steel: #4e555a;
+  --line: #bfc3ba;
+
+  --display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 400 1rem/1.55 var(--body);
+  color: var(--iron);
+  background-color: var(--concrete);
+  /* a faint poured-concrete grain */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .12  0 0 0 0 .1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.125rem; font-stretch: 108%; font-weight: 700; letter-spacing: 0; }
+p { margin: 0; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--rubber); outline-offset: 2px; border-radius: 2px; }
+.on-dark :focus-visible { outline-color: var(--tape); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.muted { color: var(--steel); }
+.small { font-size: 0.875rem; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Floor tape: the one decorative device, used where the gym would use tape. */
+.tape { height: 10px; background: var(--tape); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 0.9375rem/1 var(--body);
+  min-height: 44px; padding: 0 18px;
+  border-radius: var(--r-sm);
+  border: 2px solid var(--iron);
+  background: transparent; color: var(--iron);
+  cursor: pointer; text-decoration: none;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+.btn:hover { background: var(--iron); color: var(--chalk); }
+.btn.primary { background: var(--rubber); border-color: var(--rubber); color: var(--chalk); }
+.btn.primary:hover { background: var(--iron); border-color: var(--iron); }
+.btn.tape { background: var(--tape); border-color: var(--iron); color: var(--iron); height: auto; }
+.btn.tape:hover { background: var(--iron); color: var(--tape); }
+.btn.danger { border-color: var(--plate-red); color: var(--plate-red); }
+.btn.danger:hover { background: var(--plate-red); color: var(--chalk); }
+.btn.small { min-height: 36px; padding: 0 12px; font-size: 0.8125rem; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.btn.text { border-color: transparent; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
+.btn.text:hover { background: transparent; color: var(--rubber); }
+
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent;
+  font-size: 1.5rem; line-height: 1; cursor: pointer; color: inherit;
+}
+.icon-btn:hover { background: rgba(0, 0, 0, 0.08); }
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: 6px; align-content: start; }
+.field-label { font-weight: 600; font-size: 0.875rem; }
+.hint { font-size: 0.8125rem; color: var(--steel); }
+input, select, textarea {
+  font: inherit; color: inherit; width: 100%;
+  min-height: 44px; padding: 9px 12px;
+  background: var(--chalk);
+  border: 1.5px solid #8d938a; border-radius: var(--r-sm);
+}
+textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+input:hover, select:hover, textarea:hover { border-color: var(--iron); }
+input[type='checkbox'] { width: 20px; height: 20px; min-height: 0; accent-color: var(--rubber); }
+input[type='file'] { padding: 8px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.form-error {
+  background: var(--plate-red-soft); border-left: 4px solid var(--plate-red);
+  padding: 10px 12px; border-radius: var(--r-sm); font-size: 0.9375rem;
+}
+.form-error:empty { display: none; }
+
+/* ---------- Status chips: colour AND wording, never colour alone ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 99px;
+  font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
+  background: var(--concrete-deep); color: var(--iron);
+}
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip.active { background: var(--rubber-soft); color: var(--rubber); }
+.chip.expiring { background: var(--tape-soft); color: #6b5500; }
+.chip.expired, .chip.cancelled, .chip.suspended { background: var(--plate-red-soft); color: var(--plate-red); }
+.chip.frozen { background: var(--plate-blue-soft); color: var(--plate-blue); }
+.chip.none, .chip.draft { background: var(--concrete-deep); color: var(--steel); }
+.chip.published { background: var(--rubber-soft); color: var(--rubber); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
