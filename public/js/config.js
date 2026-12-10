@@ -4,7 +4,7 @@ export const GYM = {
   short: 'The Fit Muscle',
   tagline: 'Strength training, tracked properly.',
   area: 'Mishri Lal Chauraha',
-  phone: '+91406 61828',
+  phone: '+91 91406 61828',
   email: 'hello@thefitmuscle.example',
   hours: [
     ['Monday to Saturday', '5:30 am to 10:30 pm'],
