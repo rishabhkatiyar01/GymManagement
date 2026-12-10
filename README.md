@@ -1,5 +1,7 @@
 # The Fit Muscle — gym membership & workout chart portal
 
+**Live site:** https://gymmanagement-53xe.onrender.com
+
 A complete, self-hosted web app for a gym: the front desk manages members and
 their membership plans, trainers upload workout charts, and members sign in
 to see their plan status and the charts picked for them. Built with

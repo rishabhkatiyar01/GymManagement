@@ -2,6 +2,7 @@
   "name": "gym-portal",
   "version": "1.0.0",
   "description": "Gym membership and workout chart portal (Express + MongoDB Atlas)",
+  "homepage": "https://gymmanagement-53xe.onrender.com",
   "main": "server.js",
   "private": true,
   "engines": { "node": ">=18" },

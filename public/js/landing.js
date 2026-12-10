@@ -51,7 +51,7 @@ async function init() {
   }
   bar.replaceChildren();
   if (!plans.length) {
-    bar.append(h('p', { class: 'muted' }, 'Plans are being updated. Call the front desk for current prices.'));
+    bar.append(h('p', { class: 'muted' }, `Plans are being updated. Call ${GYM.phone} for current prices.`));
     return;
   }
 
