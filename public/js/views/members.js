@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import {
   h, field, input, select, openForm, confirmDialog, showCredentials, toast, empty, loading, pager, debounce, entries,
-  GOALS, LEVELS, METHODS, STATE_LABEL, stateChip, initials, fmtDate, inr,
+  GOALS, LEVELS, METHODS, STATE_LABEL, stateChip, initials, fmtDate, inr, planDuration,
 } from '../ui.js';
 import { chartCard } from './charts.js';
 import { openWhatsAppComposer } from '../whatsapp.js';
@@ -13,7 +13,7 @@ async function trainerOptions() {
   return [['', 'No trainer yet'], ...staff.filter((s) => s.role === 'trainer' && s.status === 'active').map((s) => [s.id, s.name])];
 }
 
-const planOptions = (plans, blank) => [...(blank ? [['', blank]] : []), ...plans.filter((p) => p.isActive).map((p) => [p.id, `${p.name} (${p.durationMonths} mo, ${inr(p.price)})`])];
+const planOptions = (plans, blank) => [...(blank ? [['', blank]] : []), ...plans.filter((p) => p.isActive).map((p) => [p.id, `${p.name} (${planDuration(p, { short: true })}, ${inr(p.price)})`])];
 
 // Picking a plan fills in its price as the amount, which the admin can overwrite.
 function planAmountFields(plans, { blank, withStart = true } = {}) {

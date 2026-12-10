@@ -4,7 +4,8 @@ const planSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 60 },
     description: { type: String, trim: true, maxlength: 300, default: '' },
-    durationMonths: { type: Number, required: true, min: 1, max: 36 },
+    durationMonths: { type: Number, required: true, min: 1, max: 365 },
+    durationUnit: { type: String, enum: ['month', 'day'], default: 'month' },
     price: { type: Number, required: true, min: 0 },
     features: { type: [{ type: String, maxlength: 80 }], default: [] },
     isActive: { type: Boolean, default: true },

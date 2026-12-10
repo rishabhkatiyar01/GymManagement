@@ -1,14 +1,22 @@
 import { api } from '../api.js';
-import { h, inr, field, input, openForm, confirmDialog, toast, empty } from '../ui.js';
+import { h, inr, planDuration, field, input, select, openForm, confirmDialog, toast, empty } from '../ui.js';
 
 function planForm(plan = {}) {
+  const unit = plan.durationUnit || 'month';
+  const lengthInput = input('durationMonths', { type: 'number', min: 1, max: unit === 'day' ? 365 : 36, step: 1, value: plan.durationMonths ?? 1, required: true });
+  const unitSelect = select('durationUnit', [['month', 'Months'], ['day', 'Days']], unit, {
+    onchange: (e) => {
+      lengthInput.max = e.target.value === 'day' ? 365 : 36;
+    },
+  });
   return () =>
     h(
       'div',
       { class: 'form-grid' },
       field('Plan name', input('name', { value: plan.name || '', required: true, maxlength: 60, placeholder: 'Quarterly' }), null, 'full'),
-      field('Length in months', input('durationMonths', { type: 'number', min: 1, max: 36, step: 1, value: plan.durationMonths ?? 1, required: true })),
-      field('Price', input('price', { type: 'number', min: 0, step: 1, value: plan.price ?? '', required: true }), 'In rupees, for the whole plan'),
+      field('Length', lengthInput),
+      field('Unit', unitSelect),
+      field('Price', input('price', { type: 'number', min: 0, step: 1, value: plan.price ?? '', required: true }), 'In rupees, for the whole plan', 'full'),
       field('Short description', input('description', { value: plan.description || '', maxlength: 300 }), null, 'full'),
       field('What is included', h('textarea', { name: 'features', rows: 4, placeholder: 'One item per line' }, (plan.features || []).join('\n')), 'One per line, up to 12', 'full'),
       h('label', { class: 'check full' }, h('input', { type: 'checkbox', name: 'isActive', checked: plan.isActive !== false }), 'Offer this plan (shown on the website and when adding members)')
@@ -19,6 +27,7 @@ function planBody(fd) {
   return {
     name: fd.get('name'),
     description: fd.get('description') || '',
+    durationUnit: fd.get('durationUnit') || 'month',
     durationMonths: Number(fd.get('durationMonths')),
     price: Number(fd.get('price')),
     features: String(fd.get('features') || '').split('\n').map((s) => s.trim()).filter(Boolean),
@@ -57,7 +66,7 @@ export async function view() {
                       'tr',
                       null,
                       h('td', null, h('strong', null, p.name), p.description ? h('div', { class: 'small muted' }, p.description) : null),
-                      h('td', { class: 'num' }, `${p.durationMonths} mo`),
+                      h('td', { class: 'num' }, planDuration(p, { short: true })),
                       h('td', { class: 'num' }, inr(p.price)),
                       h('td', { class: 'num' }, p.memberCount),
                       h('td', null, h('span', { class: `chip ${p.isActive ? 'active' : 'none'}` }, p.isActive ? 'On sale' : 'Off')),

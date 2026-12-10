@@ -22,19 +22,22 @@ const PLATE_COLOURS = [
 const bar = document.getElementById('plates');
 const detail = document.getElementById('plan-detail');
 
-function months(n) {
+function durationPhrase(plan) {
+  const n = plan.durationMonths;
+  if (plan.durationUnit === 'day') return n === 1 ? 'a day' : `${n} days`;
   return n === 12 ? 'a year' : n === 1 ? 'a month' : `${n} months`;
 }
 
-function showPlan(plan, kg) {
-  const perMonth = Math.round(plan.price / plan.durationMonths);
+function showPlan(plan) {
+  const isDay = plan.durationUnit === 'day';
+  const perUnit = Math.round(plan.price / Math.max(1, plan.durationMonths));
   detail.replaceChildren(
     h(
       'div',
       { class: 'plan-card' },
       h('div', null, h('h3', null, plan.name), plan.description ? h('p', { class: 'muted' }, plan.description) : null),
-      h('p', { class: 'price' }, h('span', { class: 'num' }, inr(plan.price)), h('span', { class: 'muted small' }, ` for ${months(plan.durationMonths)}`)),
-      plan.durationMonths > 1 ? h('p', { class: 'small muted num' }, `Works out to ${inr(perMonth)} a month`) : null,
+      h('p', { class: 'price' }, h('span', { class: 'num' }, inr(plan.price)), h('span', { class: 'muted small' }, ` for ${durationPhrase(plan)}`)),
+      plan.durationMonths > 1 ? h('p', { class: 'small muted num' }, `Works out to ${inr(perUnit)} ${isDay ? 'a day' : 'a month'}`) : null,
       plan.features.length ? h('ul', { class: 'ticks' }, plan.features.map((f) => h('li', null, f))) : null,
       h('p', { class: 'small' }, `Join at the front desk or call ${GYM.phone}.`)
     )
@@ -60,7 +63,9 @@ async function init() {
     const kg = 5 * (i + 1);
     const colour = PLATE_COLOURS[i % PLATE_COLOURS.length];
     const size = n === 1 ? 56 : Math.round(42 + (20 * i) / (n - 1)); // smallest to largest plate icon
-    const perMonth = Math.round(plan.price / Math.max(1, plan.durationMonths));
+    const isDay = plan.durationUnit === 'day';
+    const perUnit = Math.round(plan.price / Math.max(1, plan.durationMonths));
+    const unitLabel = isDay ? (plan.durationMonths === 1 ? 'day' : 'days') : (plan.durationMonths === 1 ? 'month' : 'months');
     const btn = h(
       'button',
       {
@@ -85,13 +90,13 @@ async function init() {
         'span',
         { class: 'plate-duration' },
         h('span', { class: 'plate-months num' }, String(plan.durationMonths)),
-        h('span', { class: 'plate-unit' }, plan.durationMonths === 1 ? 'month' : 'months')
+        h('span', { class: 'plate-unit' }, unitLabel)
       ),
       h(
         'span',
         { class: 'plate-meta' },
         h('span', { class: 'plate-name' }, plan.name),
-        h('span', { class: 'plate-price num' }, `${inr(perMonth)}/mo`)
+        h('span', { class: 'plate-price num' }, `${inr(perUnit)}/${isDay ? 'day' : 'mo'}`)
       )
     );
     return btn;
@@ -99,7 +104,7 @@ async function init() {
 
   function select(i) {
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-    showPlan(plans[i], 5 * (i + 1));
+    showPlan(plans[i]);
   }
 
   bar.append(...buttons);

@@ -10,7 +10,7 @@ const { AppError, asyncHandler, escapeRegex } = require('../utils/errors');
 const { validate, validId, objectId } = require('../middleware/validate');
 const { authenticate, authorize, enforcePasswordChange } = require('../middleware/auth');
 const { hashPassword, tempPassword } = require('../utils/passwords');
-const { addMonths, describe, EXPIRING_DAYS, DAY } = require('../utils/membership');
+const { planEndDate, describe, EXPIRING_DAYS, DAY } = require('../utils/membership');
 const { audit } = require('../utils/audit');
 
 const router = express.Router();
@@ -89,7 +89,7 @@ async function startMembership({ member, plan, startDate, amount, method, actor 
     planName: plan.name,
     price: plan.price,
     startDate: start,
-    endDate: addMonths(start, plan.durationMonths),
+    endDate: planEndDate(start, plan),
     createdBy: actor._id,
     payments: amount > 0 ? [{ amount, method, recordedBy: actor._id }] : [],
   });

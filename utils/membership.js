@@ -26,6 +26,21 @@ function addMonths(date, months) {
   return d;
 }
 
+function addDays(date, days) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + days);
+  return d;
+}
+
+function planEndDate(start, plan) {
+  return plan.durationUnit === 'day' ? addDays(start, plan.durationMonths) : addMonths(start, plan.durationMonths);
+}
+
+function sortPlans(plans) {
+  const days = (p) => (p.durationUnit === 'day' ? p.durationMonths : p.durationMonths * 30);
+  return [...plans].sort((a, b) => days(a) - days(b));
+}
+
 const USABLE_STATES = ['active', 'expiring'];
 
 function describe(m, now = new Date()) {
@@ -35,4 +50,4 @@ function describe(m, now = new Date()) {
   return { ...json, state: stateOf(m, now), daysLeft: daysLeft(m, now), paid };
 }
 
-module.exports = { DAY, EXPIRING_DAYS, stateOf, daysLeft, addMonths, describe, USABLE_STATES };
+module.exports = { DAY, EXPIRING_DAYS, stateOf, daysLeft, addMonths, addDays, planEndDate, sortPlans, describe, USABLE_STATES };

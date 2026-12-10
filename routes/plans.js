@@ -7,25 +7,32 @@ const { AppError, asyncHandler } = require('../utils/errors');
 const { validate, validId } = require('../middleware/validate');
 const { authenticate, authorize, enforcePasswordChange } = require('../middleware/auth');
 const { audit } = require('../utils/audit');
+const { sortPlans } = require('../utils/membership');
 
 const router = express.Router();
 router.use(authenticate, enforcePasswordChange);
 
-const planSchema = z.object({
-  name: z.string().trim().min(2).max(60),
-  description: z.string().trim().max(300).default(''),
-  durationMonths: z.number().int().min(1).max(36),
-  price: z.number().min(0).max(1000000),
-  features: z.array(z.string().trim().min(1).max(80)).max(12).default([]),
-  isActive: z.boolean().default(true),
-});
+const planSchema = z
+  .object({
+    name: z.string().trim().min(2).max(60),
+    description: z.string().trim().max(300).default(''),
+    durationUnit: z.enum(['month', 'day']).default('month'),
+    durationMonths: z.number().int().min(1).max(365),
+    price: z.number().min(0).max(1000000),
+    features: z.array(z.string().trim().min(1).max(80)).max(12).default([]),
+    isActive: z.boolean().default(true),
+  })
+  .refine((d) => d.durationUnit === 'day' || d.durationMonths <= 36, {
+    message: 'Monthly plans can be at most 36 months.',
+    path: ['durationMonths'],
+  });
 
 // Everyone signed in can read plans (members see what they could renew into).
 router.get(
   '/',
   asyncHandler(async (req, res) => {
     const filter = req.user.role === 'admin' ? {} : { isActive: true };
-    const plans = await Plan.find(filter).sort({ durationMonths: 1 });
+    const plans = sortPlans(await Plan.find(filter));
 
     if (req.user.role !== 'admin') return res.json({ plans });
 

@@ -22,6 +22,7 @@ if (process.env.JWT_ACCESS_SECRET.length < 32 || process.env.JWT_REFRESH_SECRET.
 const { connectDB } = require('./config/db');
 const { sanitize, csrfGuard } = require('./middleware/security');
 const { AppError } = require('./utils/errors');
+const { sortPlans } = require('./utils/membership');
 const Plan = require('./models/Plan');
 
 const app = express();
@@ -64,7 +65,7 @@ app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeader
 // Public: plans for the landing page (active plans only, no personal data).
 app.get('/api/public/plans', async (req, res, next) => {
   try {
-    const plans = await Plan.find({ isActive: true }).sort({ durationMonths: 1 });
+    const plans = sortPlans(await Plan.find({ isActive: true }));
     res.json({ plans });
   } catch (err) {
     next(err);
@@ -111,7 +112,12 @@ app.use((err, req, res, next) => {
 const port = Number(process.env.PORT) || 3000;
 
 connectDB()
-  .then(() => {
+  .then(async () => {
+    // One-time migration for the legacy Daily plan created before day-unit support existed.
+    await Plan.updateOne(
+      { name: 'Daily', durationMonths: 1, price: 75, durationUnit: { $exists: false } },
+      { $set: { durationUnit: 'day', price: 50 } }
+    );
     const server = app.listen(port, () => console.log(`Gym portal running on http://localhost:${port}`));
     const stop = () => server.close(() => process.exit(0));
     process.on('SIGTERM', stop);

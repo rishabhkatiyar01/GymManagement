@@ -44,6 +44,12 @@ export const fmtDate = (d) =>
 export const inr = (n) =>
   new Intl.NumberFormat(GYM.locale, { style: 'currency', currency: GYM.currency, maximumFractionDigits: 0 }).format(n || 0);
 
+export function planDuration(plan, { short = false } = {}) {
+  const n = plan.durationMonths;
+  if (plan.durationUnit === 'day') return `${n} ${n === 1 ? 'day' : 'days'}`;
+  return short ? `${n} mo` : `${n} ${n === 1 ? 'month' : 'months'}`;
+}
+
 export const GOALS = {
   fat_loss: 'Fat loss',
   muscle_gain: 'Muscle gain',
